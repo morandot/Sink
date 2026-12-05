@@ -32,17 +32,17 @@ describe('useWAE', () => {
   it.each([
     { cfAccountId: '', cfApiToken: 'token' },
     { cfAccountId: 'account', cfApiToken: '' },
-  ])('returns empty data without requesting when credentials are incomplete', (config) => {
+  ])('returns empty data without requesting when credentials are incomplete', async (config) => {
     const fetchMock = vi.fn()
     vi.stubGlobal('useRuntimeConfig', () => config)
     vi.stubGlobal('$fetch', fetchMock)
 
-    expect(useWAE(event, query)).toEqual({ data: [] })
+    await expect(useWAE(event, query)).resolves.toEqual({ data: [] })
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('preserves requests and propagates errors when credentials are complete', async () => {
-    const error = new Error('forbidden')
+  it('preserves requests and maps upstream failures to a gateway error', async () => {
+    const error = Object.assign(new Error('Authentication error'), { status: 401 })
     const fetchMock = vi.fn().mockRejectedValue(error)
     vi.stubGlobal('useRuntimeConfig', () => ({
       cfAccountId: 'account',
@@ -51,15 +51,18 @@ describe('useWAE', () => {
     vi.stubGlobal('compileAnalyticsQuery', () => 'select * from sink')
     vi.stubGlobal('$fetch', fetchMock)
 
-    await expect(useWAE(event, query)).rejects.toBe(error)
+    await expect(useWAE(event, query)).rejects.toMatchObject({
+      statusCode: 502,
+      statusMessage: 'Analytics service unavailable',
+    })
     expect(fetchMock).toHaveBeenCalledWith(
       'https://api.cloudflare.com/client/v4/accounts/account/analytics_engine/sql',
       {
         method: 'POST',
         headers: { Authorization: 'Bearer token' },
         body: 'select * from sink',
-        retry: 1,
-        retryDelay: 100,
+        retry: 0,
+        onResponseError: expect.any(Function),
       },
     )
   })
