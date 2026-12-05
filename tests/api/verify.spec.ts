@@ -22,6 +22,7 @@ describe('/api/verify', () => {
   it('returns 401 when accessing without auth', async () => {
     const response = await fetch('/api/verify')
     expect(response.status).toBe(401)
+    expect(response.headers.get('WWW-Authenticate')).toBe('Bearer')
   })
 
   it('returns 401 with invalid token', async () => {
