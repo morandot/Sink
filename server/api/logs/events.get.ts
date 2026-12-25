@@ -1,34 +1,39 @@
+import { defineHandler } from 'nitro'
+import { getValidatedQuery } from 'nitro/h3'
+
 import { QuerySchema } from '#shared/schemas/query'
 
-interface WAEEvents {
-  [key: string]: string
-}
+import { executeAnalyticsQuery } from '../../services/analytics/client'
+import type { AnalyticsRow } from '../../services/analytics/fields'
+import { readAccessLog } from '../../services/analytics/fields'
+import { buildEventsQuery } from '../../services/analytics/queries'
 
-function eventId(event: WAEEvents): string {
-  const source = Object.keys(event).sort().map(key => `${key}\0${event[key]}`).join('\x01')
-  let first = 0x811C9DC5
-  let second = 0x9E3779B9
+function eventId(event: AnalyticsRow): string {
+  const keys = Object.keys(event) as (keyof AnalyticsRow)[]
+  const source = keys
+    .sort()
+    .map((key) => `${key}\0${event[key]}`)
+    .join('\x01')
+  let first = 0x811c9dc5
+  let second = 0x9e3779b9
 
   for (let index = 0; index < source.length; index++) {
     const code = source.charCodeAt(index)
     first = Math.imul(first ^ code, 0x01000193)
-    second = Math.imul(second ^ code, 0x85EBCA6B)
+    second = Math.imul(second ^ code, 0x85ebca6b)
   }
 
   return `wae_${(first >>> 0).toString(36)}${(second >>> 0).toString(36)}`
 }
 
-function events2logs(events: WAEEvents[]) {
+function toAccessEvents(events: AnalyticsRow[]) {
   const occurrences = new Map<string, number>()
   return events.map((event) => {
-    const blobs = Array.from({ length: Object.keys(blobsMap).length }, (_, i) => event[`blob${i + 1}`] ?? '')
-    const doubles = Array.from({ length: Object.keys(doublesMap).length }, (_, i) => +(event[`double${i + 1}`] ?? 0))
     const baseId = eventId(event)
     const occurrence = occurrences.get(baseId) ?? 0
     occurrences.set(baseId, occurrence + 1)
     return {
-      ...blobs2logs(blobs),
-      ...doubles2logs(doubles),
+      ...readAccessLog(event),
       ip: undefined,
       id: `${baseId}_${occurrence}`,
       timestamp: Math.floor(new Date(`${event.timestamp}Z`).getTime() / 1000),
@@ -36,9 +41,9 @@ function events2logs(events: WAEEvents[]) {
   })
 }
 
-export default eventHandler(async (event) => {
-  const query = await getValidatedQuery(event, QuerySchema.parse)
+export default defineHandler(async (event) => {
+  const query = await getValidatedQuery(event, QuerySchema)
 
-  const logs = await useWAE(event, buildEventsQuery(query, event)) as { data: WAEEvents[] }
-  return events2logs(logs?.data || [])
+  const { data } = await executeAnalyticsQuery(event, await buildEventsQuery(query, event))
+  return toAccessEvents(data)
 })

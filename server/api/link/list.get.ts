@@ -1,4 +1,10 @@
+import { defineHandler, defineRouteMeta } from 'nitro'
+import { getValidatedQuery } from 'nitro/h3'
+
 import { ListLinksQuerySchema } from '#shared/schemas/link'
+
+import { listLinks } from '../../services/link-store'
+import { sanitizeLinksPassword } from '../../utils/link-password'
 
 defineRouteMeta({
   openAPI: {
@@ -34,6 +40,21 @@ defineRouteMeta({
         description: 'Exact normalized tag filter',
       },
       {
+        name: 'domain',
+        in: 'query',
+        required: false,
+        schema: { type: 'string' },
+        description: 'Exact domain filter (host)',
+      },
+      {
+        name: 'owner',
+        in: 'query',
+        required: false,
+        schema: { type: 'string' },
+        description:
+          'Admin-only: restrict to one owner email, or "__unassigned__" for links with no owner. Ignored for non-admins.',
+      },
+      {
         name: 'status',
         in: 'query',
         required: false,
@@ -44,10 +65,13 @@ defineRouteMeta({
   },
 })
 
-export default eventHandler(async (event) => {
-  const { limit, cursor, sort, tag, status } = await getValidatedQuery(event, ListLinksQuerySchema.parse)
+export default defineHandler(async (event) => {
+  const { limit, cursor, sort, tag, domain, owner, status } = await getValidatedQuery(
+    event,
+    ListLinksQuerySchema,
+  )
 
-  const list = await listLinks(event, { limit, cursor, sort, tag, status })
+  const list = await listLinks(event, { limit, cursor, sort, tag, domain, owner, status })
   return {
     ...list,
     links: sanitizeLinksPassword(list.links),

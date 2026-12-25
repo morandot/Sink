@@ -1,145 +1,420 @@
 ---
 version: alpha
 name: Sink
-description: Semantic design tokens and component guidance for the Sink interface.
+description: Cross-platform design system for Sink (Web, Mobile App, Browser Extension, and Documentation), aligned with Bklit UI and shadcn Base UI.
 colors:
-  card: "oklch(1 0 0)"
-  card-foreground: "oklch(0.141 0.005 285.823)"
-  popover: "oklch(1 0 0)"
-  popover-foreground: "oklch(0.141 0.005 285.823)"
-  primary: "oklch(0.21 0.006 285.885)"
-  primary-foreground: "oklch(0.985 0 0)"
-  secondary: "oklch(0.967 0.001 286.375)"
-  secondary-foreground: "oklch(0.21 0.006 285.885)"
-  muted: "oklch(0.967 0.001 286.375)"
-  muted-foreground: "oklch(0.552 0.016 285.938)"
-  accent: "oklch(0.967 0.001 286.375)"
-  accent-foreground: "oklch(0.21 0.006 285.885)"
-  success: "oklch(0.55 0.16 145)"
-  success-foreground: "oklch(0.985 0 0)"
-  destructive: "oklch(0.577 0.245 27.325)"
-  border: "oklch(0.92 0.004 286.32)"
-  input: "oklch(0.92 0.004 286.32)"
-  ring: "oklch(0.705 0.015 286.067)"
-  chart-1: "oklch(0.871 0.15 154.449)"
-  chart-2: "oklch(0.723 0.219 149.579)"
-  chart-3: "oklch(0.627 0.194 149.214)"
-  chart-4: "oklch(0.527 0.154 150.069)"
-  chart-5: "oklch(0.448 0.119 151.328)"
-  sidebar: "oklch(0.985 0 0)"
-  sidebar-foreground: "oklch(0.141 0.005 285.823)"
-  sidebar-primary: "oklch(0.21 0.006 285.885)"
-  sidebar-primary-foreground: "oklch(0.985 0 0)"
-  sidebar-accent: "oklch(0.967 0.001 286.375)"
-  sidebar-accent-foreground: "oklch(0.21 0.006 285.885)"
-  sidebar-border: "oklch(0.92 0.004 286.32)"
-  sidebar-ring: "oklch(0.705 0.015 286.067)"
-  background: "oklch(1 0 0)"
-  foreground: "oklch(0.141 0.005 285.823)"
-  dark-background: "oklch(0.141 0.005 285.823)"
-  dark-foreground: "oklch(0.985 0 0)"
-  dark-card: "oklch(0.21 0.006 285.885)"
-  dark-card-foreground: "oklch(0.985 0 0)"
-  dark-popover: "oklch(0.21 0.006 285.885)"
-  dark-popover-foreground: "oklch(0.985 0 0)"
-  dark-primary: "oklch(0.92 0.004 286.32)"
-  dark-primary-foreground: "oklch(0.21 0.006 285.885)"
-  dark-secondary: "oklch(0.274 0.006 286.033)"
-  dark-secondary-foreground: "oklch(0.985 0 0)"
-  dark-muted: "oklch(0.274 0.006 286.033)"
-  dark-muted-foreground: "oklch(0.705 0.015 286.067)"
-  dark-accent: "oklch(0.274 0.006 286.033)"
-  dark-accent-foreground: "oklch(0.985 0 0)"
-  dark-success: "oklch(0.72 0.17 145)"
-  dark-success-foreground: "oklch(0.18 0.04 145)"
-  dark-destructive: "oklch(0.704 0.191 22.216)"
-  dark-border: "oklch(1 0 0 / 10%)"
-  dark-input: "oklch(1 0 0 / 15%)"
-  dark-ring: "oklch(0.552 0.016 285.938)"
-  dark-chart-1: "oklch(0.871 0.15 154.449)"
-  dark-chart-2: "oklch(0.723 0.219 149.579)"
-  dark-chart-3: "oklch(0.627 0.194 149.214)"
-  dark-chart-4: "oklch(0.527 0.154 150.069)"
-  dark-chart-5: "oklch(0.448 0.119 151.328)"
-  dark-sidebar: "oklch(0.21 0.006 285.885)"
-  dark-sidebar-foreground: "oklch(0.985 0 0)"
-  dark-sidebar-primary: "oklch(0.488 0.243 264.376)"
-  dark-sidebar-primary-foreground: "oklch(0.985 0 0)"
-  dark-sidebar-accent: "oklch(0.274 0.006 286.033)"
-  dark-sidebar-accent-foreground: "oklch(0.985 0 0)"
-  dark-sidebar-border: "oklch(1 0 0 / 10%)"
-  dark-sidebar-ring: "oklch(0.552 0.016 285.938)"
+  primary: 'oklch(0.269 0 0)'
+  light:
+    background: 'oklch(1 0 0)'
+    foreground: 'oklch(0.269 0 0)'
+    card: 'oklch(1 0 0)'
+    card-foreground: 'oklch(0.269 0 0)'
+    popover: 'oklch(1 0 0)'
+    popover-foreground: 'oklch(0.269 0 0)'
+    primary: 'oklch(0.269 0 0)'
+    primary-foreground: 'oklch(0.985 0 0)'
+    secondary: 'oklch(0.96 0 0)'
+    secondary-foreground: 'oklch(0.269 0 0)'
+    muted: 'oklch(0.96 0 0)'
+    muted-foreground: 'oklch(0.45 0 0)'
+    accent: 'oklch(0.96 0 0)'
+    accent-foreground: 'oklch(0.269 0 0)'
+    info: 'oklch(0.955 0.025 255)'
+    info-foreground: 'oklch(0.42 0.21 262)'
+    success: 'oklch(0.955 0.03 163)'
+    success-foreground: 'oklch(0.41 0.12 164)'
+    warning: 'oklch(0.965 0.04 82)'
+    warning-foreground: 'oklch(0.44 0.14 50)'
+    destructive: 'oklch(0.955 0.03 25)'
+    destructive-foreground: 'oklch(0.46 0.21 27)'
+    border: 'oklch(0.92 0 0)'
+    input: 'oklch(0.9 0 0)'
+    ring: 'oklch(0.708 0 0)'
+    sidebar: 'oklch(0.985 0 0)'
+    sidebar-foreground: 'oklch(0.269 0 0)'
+    sidebar-primary: 'oklch(0.269 0 0)'
+    sidebar-primary-foreground: 'oklch(0.985 0 0)'
+    sidebar-accent: 'oklch(0.96 0 0)'
+    sidebar-accent-foreground: 'oklch(0.269 0 0)'
+    sidebar-border: 'oklch(0.94 0 0)'
+  dark:
+    background: 'oklch(0.145 0 0)'
+    foreground: 'oklch(0.97 0 0)'
+    card: 'oklch(0.165 0 0)'
+    card-foreground: 'oklch(0.97 0 0)'
+    popover: 'oklch(0.18 0 0)'
+    popover-foreground: 'oklch(0.97 0 0)'
+    primary: 'oklch(0.97 0 0)'
+    primary-foreground: 'oklch(0.269 0 0)'
+    secondary: 'oklch(0.22 0 0)'
+    secondary-foreground: 'oklch(0.97 0 0)'
+    muted: 'oklch(0.22 0 0)'
+    muted-foreground: 'oklch(0.7 0 0)'
+    accent: 'oklch(0.22 0 0)'
+    accent-foreground: 'oklch(0.97 0 0)'
+    info: 'oklch(0.24 0.06 260)'
+    info-foreground: 'oklch(0.78 0.14 254)'
+    success: 'oklch(0.24 0.05 163)'
+    success-foreground: 'oklch(0.8 0.16 163)'
+    warning: 'oklch(0.25 0.06 75)'
+    warning-foreground: 'oklch(0.86 0.16 84)'
+    destructive: 'oklch(0.25 0.07 25)'
+    destructive-foreground: 'oklch(0.78 0.17 23)'
+    border: 'oklch(0.26 0 0)'
+    input: 'oklch(0.28 0 0)'
+    ring: 'oklch(0.556 0 0)'
+    sidebar: 'oklch(0.155 0 0)'
+    sidebar-foreground: 'oklch(0.97 0 0)'
+    sidebar-primary: 'oklch(0.97 0 0)'
+    sidebar-primary-foreground: 'oklch(0.269 0 0)'
+    sidebar-accent: 'oklch(0.22 0 0)'
+    sidebar-accent-foreground: 'oklch(0.97 0 0)'
+    sidebar-border: 'oklch(0.24 0 0)'
+  chart:
+    series-1: 'oklch(0.585 0.233 277.117)'
+    series-2: 'oklch(0.596 0.145 163.225)'
+    series-3: 'oklch(0.459 0.156 302.679)'
+    series-4: 'oklch(0.56 0.021 213.5)'
+    series-5: 'oklch(0.769 0.188 70.08)'
+    positive: 'oklch(0.696 0.17 162.48)'
+    negative: 'oklch(0.637 0.237 25.331)'
 typography:
-  sans:
-    fontFamily: "IBM Plex Sans, sans-serif"
-  heading:
-    fontFamily: "IBM Plex Sans, sans-serif"
+  display-hero:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 3rem
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: -0.025em
+  headline-lg:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 1.5rem
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: -0.02em
+  headline-md:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 1.125rem
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: -0.015em
+  body-md:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 0.875rem
+    fontWeight: 400
+    lineHeight: 1.5
+  body-sm:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.45
+  label-sm:
+    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+    fontSize: 0.75rem
+    fontWeight: 500
+    lineHeight: 1.3
+  mono-code:
+    fontFamily: 'Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.5
+  mono-metric:
+    fontFamily: 'Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace'
+    fontSize: 1.5rem
+    fontWeight: 700
+    lineHeight: 1.15
+    fontFeature: '"tnum" 1'
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  base: 16px
+  lg: 24px
+  xl: 32px
+  section: 48px
+  container-max: 1152px
+  sidebar-width: 240px
 rounded:
-  base: 0.625rem
-  lg: 0.625rem
+  none: 0px
+  sm: 6px
+  md: 8px
+  lg: 10px
+  xl: 14px
+  mobile-card: 16px
+  full: 9999px
+motion:
+  state-change:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: ease-out
+  surface-enter:
+    duration: 220ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  surface-exit:
+    duration: 150ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.3, 0, 1, 1)
+  chart-reveal:
+    duration: 600ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
 components:
-  button-default:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.primary-foreground}"
-  button-secondary:
-    backgroundColor: "{colors.secondary}"
-    textColor: "{colors.secondary-foreground}"
-  card:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.card-foreground}"
-  popover:
-    backgroundColor: "{colors.popover}"
-    textColor: "{colors.popover-foreground}"
-  sidebar:
-    backgroundColor: "{colors.sidebar}"
-    textColor: "{colors.sidebar-foreground}"
+  button-primary:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.light.primary-foreground}'
+    typography: '{typography.body-md}'
+    rounded: '{rounded.md}'
+    height: 36px
+    padding: 12px
+  button-primary-light:
+    backgroundColor: '{colors.light.primary}'
+    textColor: '{colors.light.primary-foreground}'
+    rounded: '{rounded.md}'
+  button-primary-dark:
+    backgroundColor: '{colors.dark.primary}'
+    textColor: '{colors.dark.primary-foreground}'
+    rounded: '{rounded.md}'
+  button-secondary-light:
+    backgroundColor: '{colors.light.secondary}'
+    textColor: '{colors.light.secondary-foreground}'
+    rounded: '{rounded.md}'
+  button-secondary-dark:
+    backgroundColor: '{colors.dark.secondary}'
+    textColor: '{colors.dark.secondary-foreground}'
+    rounded: '{rounded.md}'
+  button-ghost-hover-light:
+    backgroundColor: '{colors.light.accent}'
+    textColor: '{colors.light.accent-foreground}'
+    rounded: '{rounded.md}'
+  button-ghost-hover-dark:
+    backgroundColor: '{colors.dark.accent}'
+    textColor: '{colors.dark.accent-foreground}'
+    rounded: '{rounded.md}'
+  surface-canvas-light:
+    backgroundColor: '{colors.light.background}'
+    textColor: '{colors.light.foreground}'
+  surface-canvas-dark:
+    backgroundColor: '{colors.dark.background}'
+    textColor: '{colors.dark.foreground}'
+  card-light:
+    backgroundColor: '{colors.light.card}'
+    textColor: '{colors.light.card-foreground}'
+    rounded: '{rounded.xl}'
+    padding: 16px
+  card-dark:
+    backgroundColor: '{colors.dark.card}'
+    textColor: '{colors.dark.card-foreground}'
+    rounded: '{rounded.xl}'
+    padding: 16px
+  card-muted-light:
+    backgroundColor: '{colors.light.muted}'
+    textColor: '{colors.light.muted-foreground}'
+    rounded: '{rounded.lg}'
+  card-muted-dark:
+    backgroundColor: '{colors.dark.muted}'
+    textColor: '{colors.dark.muted-foreground}'
+    rounded: '{rounded.lg}'
+  popover-light:
+    backgroundColor: '{colors.light.popover}'
+    textColor: '{colors.light.popover-foreground}'
+    rounded: '{rounded.lg}'
+  popover-dark:
+    backgroundColor: '{colors.dark.popover}'
+    textColor: '{colors.dark.popover-foreground}'
+    rounded: '{rounded.lg}'
+  input-light:
+    backgroundColor: '{colors.light.background}'
+    textColor: '{colors.light.foreground}'
+    rounded: '{rounded.md}'
+    height: 36px
+  input-border-light:
+    backgroundColor: '{colors.light.input}'
+  input-border-dark:
+    backgroundColor: '{colors.dark.input}'
+  focus-ring-light:
+    backgroundColor: '{colors.light.ring}'
+  focus-ring-dark:
+    backgroundColor: '{colors.dark.ring}'
+  divider-light:
+    backgroundColor: '{colors.light.border}'
+  divider-dark:
+    backgroundColor: '{colors.dark.border}'
+  badge-info-light:
+    backgroundColor: '{colors.light.info}'
+    textColor: '{colors.light.info-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-info-dark:
+    backgroundColor: '{colors.dark.info}'
+    textColor: '{colors.dark.info-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-success-light:
+    backgroundColor: '{colors.light.success}'
+    textColor: '{colors.light.success-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-success-dark:
+    backgroundColor: '{colors.dark.success}'
+    textColor: '{colors.dark.success-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-warning-light:
+    backgroundColor: '{colors.light.warning}'
+    textColor: '{colors.light.warning-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-warning-dark:
+    backgroundColor: '{colors.dark.warning}'
+    textColor: '{colors.dark.warning-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-destructive-light:
+    backgroundColor: '{colors.light.destructive}'
+    textColor: '{colors.light.destructive-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  badge-destructive-dark:
+    backgroundColor: '{colors.dark.destructive}'
+    textColor: '{colors.dark.destructive-foreground}'
+    typography: '{typography.label-sm}'
+    rounded: '{rounded.full}'
+  sidebar-light:
+    backgroundColor: '{colors.light.sidebar}'
+    textColor: '{colors.light.sidebar-foreground}'
+    width: 240px
+  sidebar-dark:
+    backgroundColor: '{colors.dark.sidebar}'
+    textColor: '{colors.dark.sidebar-foreground}'
+    width: 240px
+  sidebar-item-active-light:
+    backgroundColor: '{colors.light.sidebar-accent}'
+    textColor: '{colors.light.sidebar-accent-foreground}'
+    rounded: '{rounded.md}'
+  sidebar-item-active-dark:
+    backgroundColor: '{colors.dark.sidebar-accent}'
+    textColor: '{colors.dark.sidebar-accent-foreground}'
+    rounded: '{rounded.md}'
+  sidebar-primary-light:
+    backgroundColor: '{colors.light.sidebar-primary}'
+    textColor: '{colors.light.sidebar-primary-foreground}'
+    rounded: '{rounded.md}'
+  sidebar-primary-dark:
+    backgroundColor: '{colors.dark.sidebar-primary}'
+    textColor: '{colors.dark.sidebar-primary-foreground}'
+    rounded: '{rounded.md}'
+  sidebar-border-light:
+    backgroundColor: '{colors.light.sidebar-border}'
+  sidebar-border-dark:
+    backgroundColor: '{colors.dark.sidebar-border}'
+  chart-series-1:
+    backgroundColor: '{colors.chart.series-1}'
+  chart-series-2:
+    backgroundColor: '{colors.chart.series-2}'
+  chart-series-3:
+    backgroundColor: '{colors.chart.series-3}'
+  chart-series-4:
+    backgroundColor: '{colors.chart.series-4}'
+  chart-series-5:
+    backgroundColor: '{colors.chart.series-5}'
+  chart-trend-positive:
+    backgroundColor: '{colors.chart.positive}'
+  chart-trend-negative:
+    backgroundColor: '{colors.chart.negative}'
 ---
 
 ## Overview
 
-This file is a derived summary for design-aware agents. If it conflicts with `app/assets/css/tailwind.css` or a component under `app/components/ui/**`, the CSS and UI component implementation are authoritative.
+Sink is a fast, privacy-minded, self-hosted URL shortener with built-in analytics running across four surfaces: **Web** (`src/`), **Mobile App** (`app/`), **Browser Extension** (`extension/`), and **Documentation** (`docs/`).
+
+The visual identity follows **Bklit UI** (`https://bklit.com`) and **shadcn Base UI**: calm, neutral monochrome architecture with hairline borders, precision typography, restrained micro-interactions, and expressive data visualizations where color is reserved strictly for metrics and semantic status.
+
+This document is the cross-platform design contract for humans and coding agents. Authoritative CSS and theme implementations live in `@src/styles/globals.css`, `@app/src/lib/theme/tokens.ts`, `@extension/src/assets/app.css`, `@docs/src/styles/app.css`, and `@shared/config/chart-palettes.ts`.
+
+### Brand Mark
+
+The Sink brand mark (`@src/components/SinkLogo.tsx`, generated from `@scripts/build-icons.mjs`) is a point-symmetric, faceted lightning bolt rendered with Bklit-inspired sculptural light and shadow:
+
+- **App Badges**: Obsidian vertical gradient (`#1B1B20` to `#060608`) with a subtle overhead diffuse glow and low-opacity indigo aura, holding the two-facet silver-white bolt with a luminous central prism bridge.
+- **Platform Icon Compliance**:
+  - **iOS (`1024x1024`) & Apple Touch Icon (`180x180`)**: Full-bleed opaque squares with zero alpha channel and no pre-clipped corners.
+  - **Android Adaptive Icon**: Separate `foregroundImage` (bolt constrained within the 66dp circular safe zone), `backgroundImage`, and single-color `monochromeImage` for Material You themed icons.
+  - **Browser Extension**: Transparent, faceted black bolt for browser menus and toolbar icons. Invert the mark on dark extension surfaces.
+  - **Web & Docs**: Use the faceted black lightning mark on light surfaces and its white inverse in dark mode. SVG favicons follow the same facets and system color scheme on a transparent canvas. ICO fallbacks use the light-mode mark.
 
 ## Colors
 
-The unprefixed tokens reproduce the semantic roles in `:root`; `dark-*` tokens flatten the corresponding `.dark` values. Always use roles as intended and keep each background paired with its foreground. The green `chart-1` through `chart-5` sequence is for charts only. Use `success` for positive status and completion indicators, `ring` for focus emphasis, and `destructive` for destructive or invalid states, including their dark-mode counterparts.
+Sink uses an achromatic neutral surface foundation in both light and dark modes so links, slugs, and analytics charts hold primary attention.
+
+- **Light Mode**: Pure white content surfaces (`background`, `card`, `popover`), soft `neutral-50` chrome (`sidebar`), `neutral-800` charcoal ink (`foreground`), and translucent hairline borders (`8%` black on content, `6%` on sidebar).
+- **Dark Mode**: Deep neutral charcoal (`oklch(0.145 0 0)` on Web/Extension/Docs; pure OLED `#000000` canvas with `#0F0F10` cards on Mobile App) paired with `6%` white hairline borders and subtle surface stepping (`background` -> `sidebar` -> `card` -> `popover`).
+- **Semantic Status**: `info`, `success`, `warning`, and `destructive` pair soft tinted backgrounds with WCAG AA compliant foreground tones.
+- **Data Visualization Palettes** (`@shared/config/chart-palettes.ts`):
+  - **Bklit Primary (`primary`)**: Indigo for visits, Yellow for visitors, then Purple, Mist, and Black (White in dark mode).
+  - **Optional Bklit Palettes**: `Ocean`, `Sunset`, `Grove`, `Vivid`, and `Monochrome` stay synchronized between Web, Mobile App, and Extension.
+  - **Sequential Scale**: `--chart-scale-01` through `--chart-scale-05` derive dynamically from `--chart-1` in OKLab space for heatmaps, choropleth maps, and the 3D globe.
 
 ## Typography
 
-Use IBM Plex Sans for interface text. `heading` is an alias of the same family, not a separate display face. Components choose font size, weight, and line height with local utilities; this file does not define a global type scale.
+Sink uses a lightweight system-first font stack with **zero bundled webfonts** to keep Workers assets and the browser extension fast and small:
+
+- **Interface & Headings**: `'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` — uses locally installed Inter when present and falls back cleanly to SF Pro / Segoe UI / Roboto.
+- **Technical & Numeric Data**: `'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` — used for short slugs, URLs, timestamps, HTTP status codes, and API snippets.
+- **Tabular Numerals**: Always apply `tabular-nums` (`font-variant-numeric: tabular-nums`) on counters, KPI totals, percentages, table cells, and chart readouts so values never jitter during updates or hover scrubbing.
 
 ## Layout
 
-The repository does not define a global grid, container, breakpoint, or spacing scale. Follow adjacent implementations when composing screens. Sidebar widths and responsive behavior belong to the sidebar component and are not global layout tokens.
+- **Spacing Scale**: Strict 4px / 8px progression (`xs: 4px`, `sm: 8px`, `md: 12px`, `base: 16px`, `lg: 24px`, `xl: 32px`, `section: 48px`).
+- **Web Marketing Home (`/`)**: Architectural Bklit layout on a `bg-sidebar` canvas bounded by vertical container rails (`1px` `bg-border/64`), horizontal full-bleed dividers with corner rivets, and `gap-px` hairline grids for stats, features, and testimonials.
+- **Web Dashboard (`/dashboard/**`)**: Compact high-density card grids inside `SidebarInset` with portal-mounted header actions. Responsive chart containers adapt aspect ratio (`aspect-16/10` on narrow screens, `aspect-4/1` on desktop) so plots never collapse on phones.
+- **Mobile App (`app/`)**: Native tab shell (`Links`, `Analytics`, `Settings`) with adaptive layout (`REGULAR_WIDTH_MIN = 660pt` split-view master-detail and foldable hinge awareness). Minimum touch target `44pt` (`hitSlop` applied on compact controls).
+- **Browser Extension (`extension/`)**: Constrained viewports (`396px` Popup, `>=320px` Side Panel, `672px` Options) using compact control density without triggering mobile `16px` input sizing.
+- **Documentation (`docs/`)**: Fumadocs `notebook` layout (sticky top bar + left navigation tree + right table of contents) bridging Sink's exact semantic tokens via `fumadocs-ui/css/shadcn.css`.
 
 ## Elevation & Depth
 
-Base surfaces establish depth with semantic backgrounds, borders, and rings. Dialogs and floating content use overlays, rings, and shadows where their implementations specify them. Shadows are component implementation details, not global elevation tokens.
+Hierarchy is communicated through **tonal surface stepping and hairline borders**, not heavy drop shadows:
+
+- Resting containers rely on `1px` translucent borders (`--border`) or subtle rings (`ring-1 ring-foreground/10`).
+- Floating surfaces (`Dialog`, `Popover`, `DropdownMenu`, chart tooltips, mobile `BottomSheet`) elevate onto the `popover` surface role with minimal `shadow-xs` or native iOS Liquid Glass (with automatic fallback when Reduce Transparency is enabled).
 
 ## Shapes
 
-The base radius is `0.625rem`. Derived CSS radii are `sm = calc(var(--radius) - 4px)`, `md = calc(var(--radius) - 2px)`, `lg = var(--radius)`, and `xl = calc(var(--radius) + 4px)`. Utilities such as `rounded-2xl` and `rounded-4xl` are local component choices, not global design tokens.
+- **Web, Extension, and Docs**: Base radius `10px` (`0.625rem`), stepping smoothly across `sm` (`6px`), `md` (`8px`), `lg` (`10px`), `xl` (`14px`), and `full` (`9999px`). Chart bar caps match the host radius (`lineCap={4}`).
+- **Mobile App**: Continuous superellipse corners (`borderCurve: 'continuous'`) with `16px–20px` cards, `12px` controls, `10px` chips, and `9999px` pills to feel native on iOS and Android while staying disciplined and tool-focused.
 
-Generous component radii coexist with compact density; a larger radius does not imply a larger control.
+## Motion & Micro-interaction
+
+Motion exists strictly to clarify state transitions and spatial continuity — never for ambient decoration:
+
+- **Interactive Feedback (`state-change`: `150ms ease-out`)**: Hover transitions, button icon morphs (e.g., copy confirmation), legend hover dimming (`opacity: 0.5` on siblings).
+- **Surface Transitions (`surface-enter`: `220ms`, `surface-exit`: `150ms`)**: Dialogs, popovers, sheets, and accordion disclosures decelerate on entry and accelerate on exit.
+- **Data Visualizations (`chart-reveal`: `<= 600ms`)**: Smooth clip reveals, `NumberFlow` counter transitions, and native Bklit `status="loading"` hand-offs from skeleton to real data without layout jump.
+- **Reduced Motion**: All four platforms must respect `prefers-reduced-motion` / `useReducedMotion()`, collapsing transitions and disabling pulse animations.
+
+## Voice & Content Strategy
+
+- **Tone of Voice**: Direct, concise, calm, and utility-first. Avoid marketing hype, exclamation marks in UI chrome, and conversational filler.
+- **User-Centric Copy**: Describe what the user can do, never internal implementation details or engineering jargon.
+- **Capitalization**: Sentence case for UI labels, form descriptions, error messages, and empty states; concise title case only for top-level navigation and page titles where established.
+- **Terminology**: Use consistent domain nouns across all clients — **Link** (not "URL entry"), **Slug** (not "code" or "alias"), **Visits** (total clicks), **Visitors** (unique visitors), **Instance** (a self-hosted Sink server).
+- **Action Labels**: Specific verb + noun phrases (`Create link`, `Copy short link`, `Delete link`) instead of ambiguous `OK` or `Submit`.
+- **Empty & Error States**: Explain what is missing or what failed and provide a single direct recovery or creation action.
 
 ## Components
 
-- Buttons provide default, outline, secondary, ghost, destructive, and link variants, multiple text and icon sizes, focus/invalid rings, active movement, and disabled treatment.
-- Inputs and select triggers use input surfaces and borders with placeholder, hover where implemented, focus, invalid, and disabled states; select content uses popover colors and floating-content treatment.
-- Cards pair card background and foreground colors, use a subtle ring, and provide default and small density variants. Use small density for repeated dashboard collections and default density for standalone sections, forms, and empty states.
-- Standard dialogs use popover colors, an overlay, open/closed motion, and a subtle ring. The scrollable dialog variant instead uses the background role, a border, and a local shadow; other floating content follows its own implementation.
-- Tabs provide default filled and line variants with active, hover, focus, disabled, horizontal, and vertical states. When a horizontal list does not fit, scrolling belongs to an outer wrapper, focus-ring clearance is preserved, and the active trigger remains visible.
-- The sidebar uses its dedicated background, foreground, accent, border, and ring roles across responsive, collapsible, floating, and inset variants. Primary navigation uses the default shape while idle and a stronger pill treatment for both hover and active states. Secondary utilities are compact icon-only controls and rely on native collapsed behavior. Sidebar primary roles are defined but are not currently consumed by these components.
-
-Components expose stable `data-slot` attributes for composition and styling. Reuse the existing UI components and their variants; do not hand-edit generated components under `app/components/ui/**`.
-
-## Interaction
-
-- Mobile keeps registry control sizes by default and uses larger official variants only when context needs a larger touch target.
-- Use menus for compact contextual action lists and popovers for richer anchored content.
-- When an overlay opens another, focus moves directly into the new surface and returns to the initiating control when the flow ends.
+- **Web & Extension Primitives** -> `@src/components/ui/button.tsx`, `@src/components/ui/card.tsx`, `@src/components/ui/input.tsx`, `@src/components/ui/tabs.tsx` — shadcn (`base-vega`) on `@base-ui/react`. Never hand-edit `src/components/ui/**`; build app-owned wrappers outside it when a surface (such as the narrow extension popup) needs a recurring density adjustment.
+- **Brand Emblem** -> `@src/components/SinkLogo.tsx` — crisp vector `badge` and `mark` variants; use instead of raster PNGs in web headers, sidebars, login cards, and docs navigation.
+- **Bklit Data Visualizations** -> `@src/components/charts/area-chart.tsx`, `@src/components/charts/bar-chart.tsx`, `@src/components/charts/heatmap/heatmap-chart.tsx`, `@src/components/charts/choropleth/choropleth-chart.tsx`, `@src/components/charts/globe/globe-chart.tsx`, `@src/components/charts/legend/legend.tsx` (and Skia native charts in `@app/src/components/charts/index.ts`).
+  - **Approved Bklit Components**: `AreaChart`, `BarChart`, `HeatmapChart`, `ChoroplethChart`, `GlobeChart`, `RingChart`, `Sparkline`, `ChartStatFlow`, `ChartBrush`, `Segment`, `Legend`, `YAxis`, `ChartCrosshair`, `ShimmeringText`, and `LiveLineChart` (App).
+  - **Intentionally Excluded**: `CandlestickChart`, `BoxPlotChart`, `WaterfallChart`, `RadarChart`, `GanttChart`, `SankeyChart`, `SunburstChart`, `ParticleLine`, `ShaderReveal`, and 3D `BarDepth` (out of domain or visually noisy in dense dashboards).
+- **Interactive Overlays**: Use `DropdownMenu` for action lists, `Popover` for anchored pickers/QR codes/filters, `AlertDialog` for destructive confirmations, `ResponsiveModal` (Web) / `BottomSheet` (App) for adaptive task flows, and `SidebarMenu`/`SidebarMenuItem`/`SidebarMenuButton` for dashboard navigation.
 
 ## Do's and Don'ts
 
-**Do** use semantic colors, preserve background/foreground pairings in both themes, reuse existing components, and keep hover, focus, active, invalid, expanded, and disabled states consistent with nearby implementations.
-
-**Don't** invent tokens, promote generated utility choices to global tokens, or hand-edit `app/components/ui/**`.
+- **Do** reuse semantic color tokens and verify WCAG AA (`>= 4.5:1`) contrast across both light and dark themes.
+- **Do** follow Bklit Taste Rules: at most one decorative layer per chart (`Grid horizontal` or subtle gradient, never stacked textures), match bar corners (`lineCap={4}`) to `--radius`, use `status="loading"` instead of ad-hoc skeleton divs, and use `Sparkline` for dense KPI/table micro-trends.
+- **Do** keep all numeric readouts in `tabular-nums` and use explicit `lucide-react` / `@icons-pack/react-simple-icons` imports.
+- **Don't** invent undocumented color tokens, hardcode hex colors inside charts, introduce Radix UI primitives alongside Base UI, or hand-edit vendored files in `src/components/ui/**`, `src/components/charts/**`, or `app/src/components/charts/**`.
+- **Don't** override primitive chrome (`radius`, `border`, `shadow`, `padding`, `height`) ad-hoc inside feature components; extract reusable app-owned wrappers instead.
+- **Don't** add decorative UI elements, duplicate status indicators, or non-essential chart chrome without a clear user need.

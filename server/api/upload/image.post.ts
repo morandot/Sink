@@ -1,7 +1,13 @@
-import { nanoid, SlugSchema } from '#shared/schemas/link'
-import { IMAGE_ALLOWED_TYPES, IMAGE_MAX_SIZE } from '#shared/utils/image'
+import { defineHandler, defineRouteMeta } from 'nitro'
+import { createError, readFormData } from 'nitro/h3'
 
-const slugValidator = SlugSchema
+import { nanoid, SlugSchema } from '#shared/schemas/link'
+import { IMAGE_UPLOAD_KINDS, isIconType, isImageUploadKind } from '#shared/utils/image'
+
+import { getLinkOwner, normalizeSlug } from '../../services/link-store'
+import { requireCloudflareEnv } from '../../utils/bindings'
+import { canAccessLink, isAdmin } from '../../utils/ownership'
+import { requireR2Bucket } from '../../utils/r2'
 
 defineRouteMeta({
   openAPI: {
@@ -16,6 +22,7 @@ defineRouteMeta({
             properties: {
               file: { type: 'string', format: 'binary' },
               slug: { type: 'string' },
+              kind: { type: 'string', enum: ['image', 'favicon'], default: 'image' },
             },
           },
         },
@@ -24,35 +31,63 @@ defineRouteMeta({
   },
 })
 
-export default eventHandler(async (event) => {
-  const R2 = requireR2Bucket(event.context.cloudflare.env)
+export default defineHandler(async (event) => {
+  const R2 = requireR2Bucket(requireCloudflareEnv(event))
 
   const formData = await readFormData(event)
-  const file = formData.get('file') as File | null
-  const slug = formData.get('slug') as string | null
+  const file = formData.get('file')
+  const slug = formData.get('slug')
+  const kind = formData.get('kind') ?? 'image'
 
-  if (!file) {
+  if (!(file instanceof File)) {
     throw createError({ status: 400, statusText: 'File is required' })
   }
 
-  if (!slug) {
+  if (typeof slug !== 'string' || !slug) {
     throw createError({ status: 400, statusText: 'Slug is required' })
   }
 
-  const slugResult = slugValidator.safeParse(slug)
+  const slugResult = SlugSchema.safeParse(slug)
   if (!slugResult.success) {
     throw createError({ status: 400, statusText: 'Invalid slug format' })
   }
 
-  if (!IMAGE_ALLOWED_TYPES.includes(file.type)) {
-    throw createError({ status: 400, statusText: 'Invalid file type. Allowed: jpeg, png, webp, gif' })
+  if (!isAdmin(event)) {
+    const normalizedSlug = normalizeSlug(event, slug)
+    const ownerInfo = await getLinkOwner(event, normalizedSlug)
+    if (ownerInfo.exists && !canAccessLink(event, ownerInfo)) {
+      throw createError({ status: 404, statusText: 'Link not found' })
+    }
   }
 
-  if (file.size > IMAGE_MAX_SIZE) {
-    throw createError({ status: 400, statusText: 'File size exceeds 5MB limit' })
+  if (!isImageUploadKind(kind)) {
+    throw createError({ status: 400, statusText: 'Invalid kind. Allowed: image, favicon' })
   }
 
-  const ext = file.type.split('/')[1]
+  // SVG can run scripts when opened directly from the short link host, so we never store it.
+  if (file.type === 'image/svg+xml') {
+    throw createError({
+      status: 400,
+      statusText: 'SVG files are not supported for security reasons',
+    })
+  }
+
+  const { types, maxSize } = IMAGE_UPLOAD_KINDS[kind]
+  if (!types.includes(file.type)) {
+    throw createError({
+      status: 400,
+      statusText: `Invalid file type. Allowed: ${types.join(', ')}`,
+    })
+  }
+
+  if (file.size > maxSize) {
+    throw createError({
+      status: 400,
+      statusText: `File size exceeds ${maxSize / 1024 / 1024}MB limit`,
+    })
+  }
+
+  const ext = isIconType(file.type) ? 'ico' : file.type.split('/')[1]
   const key = `images/${slug}/${nanoid(10)()}.${ext}`
 
   const arrayBuffer = await file.arrayBuffer()

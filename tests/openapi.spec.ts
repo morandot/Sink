@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import { fetch } from './utils'
 
 type JsonObject = Record<string, any>
@@ -6,7 +5,7 @@ type JsonObject = Record<string, any>
 async function getOpenApiSpec(): Promise<JsonObject> {
   const response = await fetch('/_docs/openapi.json')
   expect(response.status).toBe(200)
-  const spec = await response.json() as JsonObject
+  const spec = (await response.json()) as JsonObject
   expect(spec.openapi).toBe('3.1.0')
   return spec
 }
@@ -30,11 +29,21 @@ describe('/_docs/openapi.json', () => {
     expect(spec.components?.schemas?.ImportData).toBeTruthy()
     expect(spec.components?.schemas?.ExactUrlSearch).toBeTruthy()
 
-    expect(jsonBodySchema(spec, '/api/link/create', 'post')).toEqual({ $ref: '#/components/schemas/CreateLink' })
-    expect(jsonBodySchema(spec, '/api/link/upsert', 'post')).toEqual({ $ref: '#/components/schemas/CreateLink' })
-    expect(jsonBodySchema(spec, '/api/link/edit', 'put')).toEqual({ $ref: '#/components/schemas/EditLink' })
-    expect(jsonBodySchema(spec, '/api/link/import', 'post')).toEqual({ $ref: '#/components/schemas/ImportData' })
-    expect(jsonBodySchema(spec, '/api/link/search', 'post')).toEqual({ $ref: '#/components/schemas/ExactUrlSearch' })
+    expect(jsonBodySchema(spec, '/api/link/create', 'post')).toEqual({
+      $ref: '#/components/schemas/CreateLink',
+    })
+    expect(jsonBodySchema(spec, '/api/link/upsert', 'post')).toEqual({
+      $ref: '#/components/schemas/CreateLink',
+    })
+    expect(jsonBodySchema(spec, '/api/link/edit', 'put')).toEqual({
+      $ref: '#/components/schemas/EditLink',
+    })
+    expect(jsonBodySchema(spec, '/api/link/import', 'post')).toEqual({
+      $ref: '#/components/schemas/ImportData',
+    })
+    expect(jsonBodySchema(spec, '/api/link/search', 'post')).toEqual({
+      $ref: '#/components/schemas/ExactUrlSearch',
+    })
   })
 
   it('documents CreateLink without write-time generated defaults', async () => {
@@ -64,16 +73,24 @@ describe('/_docs/openapi.json', () => {
     expect(password?.description).toContain('empty string clears')
   })
 
-  it('documents ImportData with full link items', async () => {
+  it('documents ImportData with both object and minimal array forms', async () => {
     const spec = await getOpenApiSpec()
     const importData = spec.components?.schemas?.ImportData
+    const variants = (importData?.anyOf ?? []) as JsonObject[]
 
-    expect(importData?.required).toEqual(expect.arrayContaining(['version', 'links']))
-    const items = importData?.properties?.links?.items
-    expect(items?.type).toBe('object')
-    expect(items?.required).toEqual(expect.arrayContaining(['url', 'slug']))
-    expect(items?.properties?.url?.format).toBe('uri')
-    expect(items?.properties?.tags?.type).toBe('array')
+    const objectVariant = variants.find((variant) => variant.type === 'object')
+    const arrayVariant = variants.find((variant) => variant.type === 'array')
+
+    expect(objectVariant?.required).toEqual(['links'])
+    expect(objectVariant?.properties?.version?.default).toBe('1.0')
+    expect(arrayVariant?.minItems).toBe(1)
+
+    for (const items of [objectVariant?.properties?.links?.items, arrayVariant?.items]) {
+      expect(items?.type).toBe('object')
+      expect(items?.required).toEqual(expect.arrayContaining(['url', 'slug']))
+      expect(items?.properties?.url?.format).toBe('uri')
+      expect(items?.properties?.tags?.type).toBe('array')
+    }
   })
 
   it('documents ExactUrlSearch with required url and limit default 20', async () => {
@@ -91,7 +108,7 @@ describe('/_docs/openapi.json', () => {
     expect(spec.components?.securitySchemes?.bearerAuth).toEqual({
       type: 'http',
       scheme: 'bearer',
-      description: 'Use NUXT_SITE_TOKEN as the bearer token',
+      description: 'Use SINK_SITE_TOKEN as the bearer token',
     })
     expect(spec.paths?.['/api/link/create']?.post?.security).toEqual([{ bearerAuth: [] }])
   })

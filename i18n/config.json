@@ -1,14 +1,5 @@
 {
-  "modules": [
-    "core",
-    "auth",
-    "shell",
-    "home",
-    "dashboard",
-    "links",
-    "check",
-    "migrate"
-  ],
+  "modules": ["core", "auth", "shell", "home", "dashboard", "links", "check", "migrate"],
   "locales": [
     {
       "code": "en-US",
@@ -26,6 +17,21 @@
       "emoji": "🇹🇼"
     },
     {
+      "code": "ja-JP",
+      "name": "日本語",
+      "emoji": "🇯🇵"
+    },
+    {
+      "code": "ko-KR",
+      "name": "한국어",
+      "emoji": "🇰🇷"
+    },
+    {
+      "code": "de-DE",
+      "name": "Deutsch",
+      "emoji": "🇩🇪"
+    },
+    {
       "code": "fr-FR",
       "name": "Français",
       "emoji": "🇫🇷"
@@ -36,24 +42,14 @@
       "emoji": "🇮🇩"
     },
     {
-      "code": "ko-KR",
-      "name": "한국어",
-      "emoji": "🇰🇷"
-    },
-    {
       "code": "it-IT",
       "name": "Italiano",
       "emoji": "🇮🇹"
     },
     {
-      "code": "vi-VN",
-      "name": "Tiếng Việt",
-      "emoji": "🇻🇳"
-    },
-    {
-      "code": "de-DE",
-      "name": "Deutsch",
-      "emoji": "🇩🇪"
+      "code": "pt-BR",
+      "name": "Português (BR)",
+      "emoji": "🇧🇷"
     },
     {
       "code": "pt-PT",
@@ -61,9 +57,9 @@
       "emoji": "🇵🇹"
     },
     {
-      "code": "pt-BR",
-      "name": "Português (BR)",
-      "emoji": "🇧🇷"
+      "code": "vi-VN",
+      "name": "Tiếng Việt",
+      "emoji": "🇻🇳"
     }
   ]
 }

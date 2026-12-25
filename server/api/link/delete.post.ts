@@ -1,4 +1,9 @@
+import { defineHandler, defineRouteMeta } from 'nitro'
+
 import { DeleteLinkSchema } from '#shared/schemas/link'
+
+import { assertLinkWritesAllowed, removeLink } from '../../utils/link-processing'
+import { parseValidatedBody } from '../../utils/validation'
 
 defineRouteMeta({
   openAPI: {
@@ -13,6 +18,11 @@ defineRouteMeta({
             required: ['slug'],
             properties: {
               slug: { type: 'string', description: 'The slug of the link to delete' },
+              deleteAssets: {
+                type: 'boolean',
+                default: false,
+                description: 'Also delete uploaded R2 images under this slug',
+              },
             },
           },
         },
@@ -21,8 +31,9 @@ defineRouteMeta({
   },
 })
 
-export default eventHandler(async (event) => {
+export default defineHandler(async (event) => {
   assertLinkWritesAllowed(event, 'delete')
-  const { slug } = await readValidatedBody(event, DeleteLinkSchema.parse)
-  await removeLink(event, slug)
+  const { slug, deleteAssets } = await parseValidatedBody(event, DeleteLinkSchema)
+  await removeLink(event, slug, { deleteAssets })
+  return new Response(null, { status: 204 })
 })
