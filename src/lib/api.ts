@@ -35,12 +35,27 @@ function request<T>(url: string, signal: AbortSignal | null | undefined, send: (
     : runApiRequest(window.location.origin, url, signal, send)
 }
 
+interface AuthChallengeResponse {
+  headers?: {
+    get?: (name: string) => string | null
+  }
+}
+
+/**
+ * Only Sink's own auth middleware challenges with `WWW-Authenticate: Bearer`.
+ * Other 401s (for example from an upstream service) must not clear the site token.
+ */
+function isAuthChallenge(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null || !('status' in error)) return false
+  if ((error as { status?: number }).status !== 401) return false
+
+  const response =
+    'response' in error ? (error as { response?: AuthChallengeResponse }).response : undefined
+  return response?.headers?.get?.('www-authenticate')?.toLowerCase() === 'bearer'
+}
+
 function handleUnauthorized(error: unknown, skipAuthRedirect: boolean): void {
-  const status =
-    typeof error === 'object' && error !== null && 'status' in error
-      ? (error as { status?: number }).status
-      : undefined
-  if (status !== 401 || skipAuthRedirect) return
+  if (skipAuthRedirect || !isAuthChallenge(error)) return
 
   removeAuthToken()
   if (typeof window !== 'undefined' && window.location.pathname !== '/dashboard/login')
